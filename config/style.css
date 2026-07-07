@@ -1,0 +1,153 @@
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background:
+    linear-gradient(180deg, rgb(2 6 23 / 0.88) 0%, rgb(15 23 42 / 0.94) 100%),
+    url('../assets/background.png') center/cover fixed no-repeat;
+  background-attachment: fixed;
+}
+
+.brand-label {
+  font-family: Baskerville, 'Baskerville Semibold Italic', 'Baskerville SemiBold Italic', 'Palatino Linotype', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.brand-lockup {
+  flex-wrap: nowrap;
+}
+
+.stats-grid {
+  width: 100%;
+}
+
+.stat-card {
+  min-width: 0;
+  min-height: 100%;
+}
+
+.stat-card p {
+  overflow-wrap: anywhere;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+.photo-thumb {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-modal.is-open {
+  display: flex;
+}
+
+@media (max-width: 1024px) {
+  .brand-lockup {
+    align-items: flex-start;
+  }
+
+  .stats-grid {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-lockup {
+    gap: 0.875rem;
+  }
+
+  .brand-label {
+    letter-spacing: 0.06em;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .stat-card {
+    padding-inline: 1rem;
+  }
+}
+
+::selection {
+  background: rgb(59 130 246 / 0.35);
+  color: rgb(248 250 252);
+}
+
+.tab-button {
+  transition: all 180ms ease;
+}
+
+.tab-button.active {
+  background: rgb(37 99 235);
+  color: rgb(248 250 252);
+  box-shadow: 0 10px 20px rgb(37 99 235 / 0.25);
+}
+
+.photo-card {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-2px);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  animation: shimmer 1.3s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.restore-pop {
+  animation: restorePop 260ms ease-out;
+}
+
+@keyframes restorePop {
+  0% { transform: scale(0.96); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

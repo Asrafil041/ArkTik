@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArkTik | Arsip Komunikasi dan Informatika</title>
+    <meta
+      name="description"
+      content="ArkTik adalah ruang kerja internal untuk menyeleksi, menandai, dan menyiapkan foto liputan sebelum disimpan ke arsip utama."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            boxShadow: {
+              soft: '0 20px 45px -20px rgba(15, 23, 42, 0.45)',
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="config/style.css" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-24 left-[-6rem] h-72 w-72 rounded-full bg-blue-500/20 blur-3xl"></div>
+      <div class="absolute right-[-5rem] top-40 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl"></div>
+      <div class="absolute bottom-[-8rem] left-1/3 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
+    </div>
+
+    <main class="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+      <header class="rounded-3xl border border-slate-800/80 bg-slate-900/80 px-6 py-5 shadow-soft backdrop-blur-xl sm:px-7">
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <div class="brand-lockup mb-4 flex items-center gap-4">
+              <img src="assets/timliputan.png" alt="Logo Tim Liputan" class="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16" />
+              <div>
+                <p class="brand-label text-lg leading-none text-slate-100 sm:text-xl">TIM LIPUTAN</p>
+                <p class="mt-1 text-xs uppercase tracking-[0.25em] text-slate-500">Diskominfotik Provinsi Lampung</p>
+              </div>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight text-white sm:text-3xl">
+              ArkTik
+            </h1>
+            <p class="mt-2 text-sm text-slate-400">
+              Ruang kerja internal untuk menyeleksi, menahan, dan menyiapkan foto liputan sebelum disimpan ke arsip utama.
+            </p>
+          </div>
+          <div class="stats-grid grid grid-cols-2 gap-3 text-sm xl:grid-cols-4 xl:min-w-[36rem]">
+            <div class="stat-card rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3">
+              <div class="flex min-w-0 items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-sm text-slate-400">Foto Lolos</p>
+                  <p id="readyCount" class="mt-6 text-2xl font-bold leading-none text-emerald-400">0</p>
+                </div>
+                <div class="stat-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4m-7 9a9 9 0 1 1 14.31-7.3A9 9 0 0 1 9 21Z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="stat-card rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3">
+              <div class="flex min-w-0 items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-sm text-slate-400">Foto Dikarantina</p>
+                  <p id="quarantineCount" class="mt-1 text-2xl font-bold leading-none text-amber-400">0</p>
+                </div>
+                <div class="stat-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-400/20 bg-amber-400/10 text-amber-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-7.43 13.13A2 2 0 0 0 4.6 20h14.8a2 2 0 0 0 1.74-3.01L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="stat-card rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3">
+              <div class="flex min-w-0 items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-sm text-slate-400">Foto Diperiksa</p>
+                  <p id="processedCount" class="mt-1 text-2xl font-bold leading-none text-blue-300">0</p>
+                </div>
+                <div class="stat-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-400/20 bg-blue-400/10 text-blue-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V8m5 8V5m5 11v-4" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="stat-card rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3">
+              <div class="flex min-w-0 items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-sm text-slate-400">Foto Tertahan</p>
+                  <p id="reductionCount" class="mt-1 text-2xl font-bold leading-none text-indigo-300">0</p>
+                </div>
+                <div class="stat-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-indigo-400/20 bg-indigo-400/10 text-indigo-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
+        <div class="space-y-6">
+          <section class="rounded-3xl border border-slate-800/80 bg-slate-900/80 p-6 shadow-soft backdrop-blur-xl">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h2 class="text-lg font-semibold text-white">Unggah & Penandaan Kegiatan</h2>
+                <p class="mt-1 text-sm text-slate-400">
+                  Isi data kegiatan, lalu seret foto untuk diperiksa.
+                </p>
+              </div>
+            </div>
+
+            <form id="sessionForm" class="mt-6 grid gap-4 md:grid-cols-3">
+              <label class="space-y-2">
+                <span class="text-sm font-medium text-slate-300">Nama Kegiatan</span>
+                <input id="eventName" type="text" required placeholder="Contoh: Liputan Humas Diskominfotik"
+                  class="w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30" />
+              </label>
+              <label class="space-y-2">
+                <span class="text-sm font-medium text-slate-300">Tanggal</span>
+                <input id="eventDate" type="date" required
+                  class="w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30" />
+              </label>
+              <label class="space-y-2">
+                <span class="text-sm font-medium text-slate-300">Tag Kegiatan</span>
+                <select id="eventTag" required
+                  class="w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30">
+                  <option value="">Pilih tag kegiatan</option>
+                  <option value="Kunjungan">Kunjungan</option>
+                  <option value="Rapat">Rapat</option>
+                  <option value="Dokumentasi Publik">Dokumentasi Publik</option>
+                  <option value="Press Release">Press Release</option>
+                  <option value="Kegiatan Lapangan">Kegiatan Lapangan</option>
+                </select>
+              </label>
+              <div class="md:col-span-3 rounded-3xl border border-slate-800 bg-slate-950/50 p-4">
+                <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                  <div>
+                    <p class="text-sm font-semibold text-white">Siapkan Pemeriksaan</p>
+                    <p id="stagedInfo" class="mt-1 text-sm text-slate-400">Belum ada foto dipilih. Seret file lalu klik Mulai Penyortiran.</p>
+                  </div>
+                  <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400/40">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 14-7-4 7 4 7-14-7Z" />
+                    </svg>
+                    Mulai Penyortiran
+                  </button>
+                </div>
+                <p class="mt-3 text-xs text-slate-500">Foto akan diperiksa setelah data kegiatan lengkap, supaya penandaan lebih rapi.</p>
+              </div>
+            </form>
+
+            <label id="dropzone" class="mt-6 flex cursor-pointer flex-col items-center justify-center rounded-3xl border border-dashed border-slate-700 bg-slate-950/40 px-6 py-10 text-center transition hover:border-blue-400 hover:bg-blue-500/5">
+              <input id="fileInput" class="hidden" type="file" accept="image/*" multiple />
+              <div class="rounded-full bg-blue-500/15 p-4 text-blue-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+                </svg>
+              </div>
+              <p class="mt-4 text-base font-semibold text-white">Seret foto ke area ini</p>
+              <p class="mt-1 text-sm text-slate-400">Atau klik untuk memilih beberapa foto sekaligus.</p>
+            </label>
+          </section>
+
+          <section class="rounded-3xl border border-slate-800/80 bg-slate-900/80 p-6 shadow-soft backdrop-blur-xl">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 class="text-lg font-semibold text-white">Hasil Penyortiran</h2>
+                <p class="mt-1 text-sm text-slate-400">Lihat foto yang siap pakai dan foto yang masih perlu dicek.</p>
+              </div>
+              <div class="flex rounded-2xl border border-slate-800 bg-slate-950/70 p-1">
+                <button id="readyTab" type="button" class="tab-button rounded-xl px-4 py-2 text-sm font-semibold text-white">Lolos Sortir</button>
+                <button id="quarantineTab" type="button" class="tab-button rounded-xl px-4 py-2 text-sm font-semibold text-slate-400">Karantina</button>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              <label class="relative flex-1">
+                <span class="sr-only">Cari foto atau kelompok kegiatan yang sudah lolos sortir</span>
+                <input id="searchInput" type="search" placeholder="Cari foto, kegiatan, tag, atau tanggal..."
+                  class="w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 pl-11 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30" />
+                <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.34-4.34m1.84-5.16a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" />
+                </svg>
+              </label>
+              <button id="clearSearchButton" type="button" class="rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-40">
+                Hapus Pencarian
+              </button>
+            </div>
+
+            <div id="tabDescription" class="mt-4 rounded-2xl border border-slate-800 bg-slate-950/50 p-4 text-sm text-slate-300"></div>
+
+            <div id="photoGrid" class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+          </section>
+        </div>
+
+        <aside class="space-y-6">
+          <section class="rounded-3xl border border-slate-800/80 bg-slate-900/80 p-6 shadow-soft backdrop-blur-xl">
+            <h2 class="text-lg font-semibold text-white">Unduh & Kosongkan Ruang Kerja</h2>
+            <p class="mt-2 text-sm text-slate-400">
+              Paket unduhan berisi foto yang lolos sortir, tersusun per kegiatan atau tag.
+            </p>
+            <div class="mt-4 space-y-2">
+              <label class="space-y-2">
+                <span class="text-sm font-medium text-slate-300">Pilih Kelompok Unduhan</span>
+                <select id="exportFolderSelect" class="w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30">
+                  <option value="all">Semua kegiatan siap unduh</option>
+                </select>
+              </label>
+              <p id="exportFolderSummary" class="text-xs leading-5 text-slate-500">Paket akan dipisah ke folder masing-masing kegiatan atau tag.</p>
+            </div>
+            <div class="mt-5 space-y-3">
+              <button id="exportZipButton" type="button" class="w-full rounded-2xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400/40">
+                Unduh Paket Arsip
+              </button>
+              <button id="clearQuarantineButton" type="button" class="w-full rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-200 transition hover:bg-amber-500/20 focus:outline-none focus:ring-2 focus:ring-amber-400/40">
+                Kosongkan Karantina
+              </button>
+              <button id="purgeButton" type="button" class="w-full rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-200 transition hover:bg-red-500/20 focus:outline-none focus:ring-2 focus:ring-red-400/40">
+                Kosongkan Ruang Kerja
+              </button>
+            </div>
+          </section>
+
+          <section class="rounded-3xl border border-slate-800/80 bg-slate-900/80 p-6 shadow-soft backdrop-blur-xl">
+            <h2 class="text-lg font-semibold text-white">Cara Kerja Singkat</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-400">
+              ArkTik membaca ketajaman dari tepi gambar. Foto yang buram atau terlalu mirip akan dipindahkan ke karantina agar bisa dicek ulang.
+            </p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <div id="toastHost" class="pointer-events-none fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col gap-3 px-4 sm:px-0"></div>
+
+    <div id="detailModal" class="detail-modal fixed inset-0 z-50 hidden items-center justify-center px-4 py-4 sm:py-6">
+      <div id="detailModalBackdrop" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+      <section class="relative z-10 w-full max-w-5xl max-h-[calc(100vh-2rem)] overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 shadow-soft">
+        <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4 sm:px-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-slate-500">Detail Foto</p>
+            <h3 id="detailModalTitle" class="mt-1 text-lg font-semibold text-white">-</h3>
+          </div>
+          <button id="detailModalClose" type="button" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 transition hover:border-slate-500 hover:bg-slate-800" aria-label="Tutup detail">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="grid gap-0 lg:grid-cols-[0.98fr_1.02fr]">
+          <div class="border-b border-slate-800 bg-slate-900 lg:border-b-0 lg:border-r">
+            <div class="aspect-[4/5] w-full bg-slate-900">
+              <img id="detailModalImage" src="" alt="Detail foto" class="h-full w-full object-cover" />
+            </div>
+          </div>
+          <div class="max-h-[calc(100vh-8rem)] space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
+            <div class="flex flex-wrap gap-2" id="detailModalBadges"></div>
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Alasan flag</p>
+              <p id="detailModalReason" class="mt-2 text-sm leading-6 text-slate-300"></p>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+                <p class="text-xs uppercase tracking-[0.18em] text-slate-500">Dimensi asli</p>
+                <p id="detailModalDimensions" class="mt-2 text-sm font-semibold text-white"></p>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+                <p class="text-xs uppercase tracking-[0.18em] text-slate-500">Kelompok / tanggal</p>
+                <p id="detailModalSession" class="mt-2 text-sm font-semibold text-white"></p>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+              <p class="text-xs uppercase tracking-[0.18em] text-slate-500">Metadata lengkap</p>
+              <dl class="mt-3 grid gap-3 text-sm text-slate-300 sm:grid-cols-2">
+                <div>
+                  <dt class="text-slate-500">Nama kegiatan</dt>
+                  <dd id="detailModalEventName" class="mt-1 font-medium text-white"></dd>
+                </div>
+                <div>
+                  <dt class="text-slate-500">Tag kegiatan</dt>
+                  <dd id="detailModalEventTag" class="mt-1 font-medium text-white"></dd>
+                </div>
+                <div>
+                  <dt class="text-slate-500">Nama file</dt>
+                  <dd id="detailModalFileName" class="mt-1 font-medium text-white break-words"></dd>
+                </div>
+                <div>
+                  <dt class="text-slate-500">Skor fokus</dt>
+                  <dd id="detailModalScore" class="mt-1 font-medium text-white"></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button id="detailModalRestore" type="button" class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/20">
+                Kembalikan
+              </button>
+              <button id="detailModalDelete" type="button" class="rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-200 transition hover:bg-red-500/20">
+                Hapus
+              </button>
+              <button id="detailModalCloseAlt" type="button" class="rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800">
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
