@@ -422,12 +422,12 @@ class ArkTikApp {
 
       if (analysis.laplacianVariance < blurThreshold || analysis.contrast < contrastThreshold) {
         status = 'quarantine';
-        reason = `Perlu dicek: fokus ${analysis.laplacianVariance.toFixed(1)} | kontras ${analysis.contrast.toFixed(1)}`;
+        reason = `Fokus ${analysis.laplacianVariance.toFixed(1)} | kontras ${analysis.contrast.toFixed(1)}`;
       }
 
       if (duplicateMatch) {
         status = 'quarantine';
-        reason = 'Perlu dicek: foto mirip dengan unggahan lain.';
+        reason = 'Foto mirip dengan unggahan lain.';
       }
 
       const previewUrl = URL.createObjectURL(file);
@@ -534,7 +534,7 @@ class ArkTikApp {
 
     this.elements.tabDescription.innerHTML = isReady
       ? '<span class="font-semibold text-emerald-400">Lolos Sortir:</span> foto yang tajam dan siap dipakai.'
-      : '<span class="font-semibold text-amber-400">Karantina:</span> foto yang buram atau mirip. Cek lagi sebelum dipakai.';
+      : '<span class="font-semibold text-amber-400">Karantina:</span> foto yang buram atau mirip. Tinjau sebelum dipakai.';
   }
 
   renderSessionState() {
